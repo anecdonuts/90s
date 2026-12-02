@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random '90s Hit</title>
+<script>
+  // YouTube's official "Swinging Sixties Hits" playlist (curated by YouTube Music).
+  // Each scan jumps straight into a random track from it and starts playing.
+  var LIST  = "PLmXxqSJJq-yUvMWKuZQAB_8yxnjZaOZUp";
+  var COUNT = 130;    // the playlist holds ~140 videos; staying at 130 keeps every pick valid
+  function randomHit() {
+    var n = 1 + Math.floor(Math.random() * COUNT);
+    return "https://www.youtube.com/watch?list=" + LIST + "&index=" + n;
+  }
+  var url = randomHit();
+  location.replace(url);   // go immediately, no extra tap
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#12324a;color:#fff;text-align:center}
+  h1{font-size:1.3rem;margin:0 0 14px;color:#2ad4c8}
+  a{display:inline-block;padding:12px 20px;border-radius:999px;background:#2ad4c8;color:#12324a;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div>
+    <h1>🎶 Cueing up a random '90s hit…</h1>
+    <a id="go" href="https://www.youtube.com/playlist?list=PLmXxqSJJq-yUvMWKuZQAB_8yxnjZaOZUp">Tap here if it doesn't start</a>
+  </div>
+  <script>document.getElementById("go").href = url;</script>
+</body>
+</html>
